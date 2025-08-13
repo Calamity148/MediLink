@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.medilinkgroup.twa",
+        "sha256_cert_fingerprints": ["26:60:95:0F:20:93:04:A5:88:B2:91:DE:53:EC:B0:F9:67:9D:DD:33:93:2B:57:D5:E6:59:0B:09:84:58:71:6F"]
+      }
+    }]

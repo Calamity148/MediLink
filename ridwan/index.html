@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediLink – Appointments</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192x192.png">
+  <meta name="theme-color" content="#1E90FF">
+</head>
+<body>
+  <header>
+      <h1>MediLink</h1>
+      <nav>
+          <a href="index.html" class="active">Appointments</a>
+          <button id="authButton" class="nav-button"></button>
+      </nav>
+  </header>
+
+  <main>
+       Appointment Booking Section 
+      <section id="bookingSection" class="card">
+          <h2 id="bookingFormTitle">Book a New Appointment</h2>
+          <form id="appointmentForm">
+              <div class="form-group">
+                  <label for="fullName">Full Name <span class="required">*</span></label>
+                  <input type="text" id="fullName" name="fullName" required>
+                  <span id="fullNameError" class="error-message"></span>
+              </div>
+              <div class="form-group">
+                  <label for="contact">Email or Phone Number <span class="required">*</span></label>
+                  <input type="text" id="contact" name="contact" required placeholder="e.g., email@example.com or +1234567890">
+                  <span id="contactError" class="error-message"></span>
+              </div>
+              <div class="form-group">
+                  <label for="doctor">Select Doctor <span class="required">*</span></label>
+                  <select id="doctor" name="doctor" required>
+                      <option value="">-- Select a Doctor --</option>
+                      <option value="Dr. Smith - Cardiologist">Dr. Smith - Cardiologist</option>
+                      <option value="Dr. Jane - Dermatologist">Dr. Jane - Dermatologist</option>
+                      <option value="Dr. Lee - Pediatrician">Dr. Lee - Pediatrician</option>
+                      <option value="Dr. Chen - General Practitioner">Dr. Chen - General Practitioner</option>
+                  </select>
+                  <span id="doctorError" class="error-message"></span>
+              </div>
+              <div class="form-group">
+                  <label for="appointmentDate">Appointment Date <span class="required">*</span></label>
+                  <input type="date" id="appointmentDate" name="appointmentDate" required>
+                  <span id="appointmentDateError" class="error-message"></span>
+              </div>
+              <div class="form-group">
+                  <label for="appointmentTime">Appointment Time <span class="required">*</span></label>
+                  <input type="time" id="appointmentTime" name="appointmentTime" required>
+                  <span id="appointmentTimeError" class="error-message"></span>
+              </div>
+              <div class="form-group">
+                  <label for="reason">Reason for Visit (Optional)</label>
+                  <textarea id="reason" name="reason" rows="3"></textarea>
+              </div>
+              <div class="form-group">
+                  <label for="repeat">Repeat Appointment</label>
+                  <select id="repeat" name="repeat">
+                      <option value="none">None</option>
+                      <option value="weekly">Weekly</option>
+                      <option value="monthly">Monthly</option>
+                  </select>
+              </div>
+              <button type="submit" class="btn-primary" id="submitAppointmentButton">Book Appointment</button>
+              <button type="button" class="btn-secondary hidden" id="cancelEditButton">Cancel Edit</button>
+          </form>
+      </section>
+
+       My Appointments List 
+      <section id="appointmentsListSection" class="card">
+          <h2>My Booked Appointments</h2>
+          <div id="appointmentsList">
+              <p id="noAppointmentsMessage">No appointments booked yet.</p>
+          </div>
+      </section>
+
+      <section class="card tawk-chat-section">
+          <h2>Doctor Chat</h2>
+          <div id="tawkChatContainer">
+              <p id="tawkOfflineMessage" class="offline-message">You are currently offline. The chat widget will load when you are back online.</p>
+          </div>
+      </section>
+
+       Confirmation Modal 
+      <div id="confirmationModal" class="modal hidden">
+          <div class="modal-content">
+              <span class="close-button">&times;</span>
+              <h2 id="modalTitle">Appointment Booked!</h2>
+              <p id="modalMessage">Your appointment details:</p>
+              <div id="modalAppointmentDetails"></div>
+              <button class="btn-primary" id="modalCloseButton">Close</button>
+          </div>
+      </div>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

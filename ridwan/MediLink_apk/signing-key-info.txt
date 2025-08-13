@@ -1,0 +1,10 @@
+Keep this file and signing.keystore in a safe place. You'll need these files if you want to upload future versions of your PWA to the Google Play Store.
+
+Key store file: signing.keystore
+Key store password: 7XNnQ8kYXT9G
+Key alias: my-key-alias
+Key password: 7XNnQ8kYXT9G
+Signer's full name: MediLink Admin
+Signer's organization: MediLink – Online Appointment & Doctor Chat
+Signer's organizational unit: Engineering
+Signer's country code: US

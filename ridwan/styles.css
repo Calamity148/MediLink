@@ -1,0 +1,406 @@
+:root {
+    --primary-color: #1e90ff; /* Medical Blue */
+    --text-color: #333;
+    --background-color: #f4f7f6;
+    --card-background: #ffffff;
+    --border-color: #ddd;
+    --error-color: #dc3545;
+  }
+  
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+      "Helvetica Neue", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+  }
+  
+  nav {
+    margin-top: 0.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    align-items: center; /* Align items vertically */
+  }
+  
+  nav a,
+  nav .nav-button {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    background: none; /* For button */
+    border: none; /* For button */
+    cursor: pointer; /* For button */
+    font-size: 1rem; /* For button */
+  }
+  
+  nav a:hover,
+  nav a.active,
+  nav .nav-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+  
+  main {
+    padding: 1.5rem;
+    max-width: 800px;
+    margin: 1rem auto;
+  }
+  
+  .card {
+    background-color: var(--card-background);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .card h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+  }
+  
+  .form-group {
+    margin-bottom: 1rem;
+  }
+  
+  .form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: var(--text-color);
+  }
+  
+  .form-group input[type="text"],
+  .form-group input[type="password"],
+  .form-group input[type="date"],
+  .form-group input[type="time"],
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1rem;
+    box-sizing: border-box; /* Include padding in width */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.2);
+    outline: none;
+  }
+  
+  .form-group textarea {
+    resize: vertical;
+  }
+  
+  .required {
+    color: var(--error-color);
+    font-weight: normal;
+  }
+  
+  /* Error Message Styles */
+  .error-message {
+    color: var(--error-color);
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+    display: block;
+    height: 1.2em; /* Reserve space to prevent layout shifts */
+    visibility: hidden; /* Hidden by default */
+  }
+  
+  .form-group.error .error-message {
+    visibility: visible;
+  }
+  
+  .form-group.error input,
+  .form-group.error select,
+  .form-group.error textarea {
+    border-color: var(--error-color);
+  }
+  
+  .btn-primary,
+  .btn-secondary {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.9rem 1.5rem;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 1rem;
+  }
+  
+  .btn-primary:hover {
+    background-color: #187bcd; /* Slightly darker blue */
+    transform: translateY(-2px);
+  }
+  
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+  
+  .btn-secondary {
+    background-color: #6c757d; /* Gray for secondary action */
+    margin-top: 0.5rem; /* Adjust margin for secondary button */
+  }
+  
+  .btn-secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+  }
+  
+  /* Appointment List Styling */
+  .appointment-item {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  }
+  
+  .appointment-item strong {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+  }
+  
+  .appointment-item p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  
+  .appointment-item .action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    align-self: flex-end; /* Align buttons to the right */
+    margin-top: 0.5rem;
+  }
+  
+  .appointment-item .delete-btn,
+  .appointment-item .edit-btn {
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+  }
+  
+  .appointment-item .delete-btn {
+    background-color: var(--error-color);
+  }
+  
+  .appointment-item .delete-btn:hover {
+    background-color: #c82333;
+  }
+  
+  .appointment-item .edit-btn {
+    background-color: #007bff; /* Blue for edit */
+  }
+  
+  .appointment-item .edit-btn:hover {
+    background-color: #0056b3;
+  }
+  
+  #noAppointmentsMessage {
+    text-align: center;
+    color: #666;
+    padding: 2rem 0;
+    font-style: italic;
+  }
+  
+  /* Tawk.to specific styling */
+  .tawk-chat-section {
+    text-align: center;
+  }
+  
+  #tawkOfflineMessage {
+    color: #666;
+    font-style: italic;
+    margin-top: 1rem;
+  }
+  
+  /* Modal Styles */
+  .modal {
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0, 0, 0, 0.6); /* Black w/ opacity */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .modal-content {
+    background-color: var(--card-background);
+    margin: auto;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    text-align: center;
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .modal-content h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 1.8rem;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  
+  .modal-content p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+  
+  #modalAppointmentDetails {
+    text-align: left;
+    background-color: var(--background-color);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+  
+  #modalAppointmentDetails p {
+    margin: 0.4rem 0;
+  }
+  
+  #modalAppointmentDetails strong {
+    color: var(--primary-color);
+  }
+  
+  .close-button {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  
+  .close-button:hover,
+  .close-button:focus {
+    color: var(--primary-color);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  
+  #modalCloseButton {
+    margin-top: 0; /* Override default btn-primary margin-top */
+    width: auto;
+    padding: 0.8rem 1.5rem;
+  }
+  
+  .hidden {
+    display: none !important;
+  }
+  
+  /* Responsive adjustments */
+  @media (min-width: 600px) {
+    header h1 {
+      font-size: 2.2rem;
+    }
+  
+    nav {
+      margin-top: 1rem;
+    }
+  
+    main {
+      padding: 2rem;
+    }
+  
+    .card {
+      padding: 2rem;
+    }
+  
+    .card h2 {
+      font-size: 1.8rem;
+    }
+  
+    .btn-primary,
+    .btn-secondary {
+      width: auto;
+      padding: 1rem 2rem;
+      display: inline-block; /* Allow side-by-side */
+      margin-left: 0.5rem; /* Space between buttons */
+    }
+    .btn-primary:first-child,
+    .btn-secondary:first-child {
+      margin-left: 0;
+    }
+  
+    .appointment-item {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 1.5rem;
+    }
+  
+    .appointment-item .details {
+      flex-grow: 1;
+      text-align: left;
+    }
+  
+    .appointment-item .action-buttons {
+      margin-top: 0;
+      margin-left: 1rem;
+    }
+  }
+  

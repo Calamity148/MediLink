@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediLink – Sign In</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192x192.png">
+  <meta name="theme-color" content="#1E90FF">
+</head>
+<body>
+  <header>
+      <h1>MediLink</h1>
+      <nav>
+          <a href="index.html">Appointments</a>
+          <button id="authButton" class="nav-button"></button>
+      </nav>
+  </header>
+
+  <main>
+      <section class="card">
+          <h2>Sign In</h2>
+          <form id="authForm">
+              <div class="form-group">
+                  <label for="username">Username</label>
+                  <input type="text" id="username" name="username" required>
+              </div>
+              <div class="form-group">
+                  <label for="password">Password</label>
+                  <input type="password" id="password" name="password" required>
+              </div>
+              <button type="submit" class="btn-primary">Sign In</button>
+              <p class="text-sm text-center mt-4">
+                  Don't have an account? <a href="signup.html" class="text-blue-600 hover:underline">Sign Up</a>
+              </p>
+              <p class="text-sm text-center mt-2">
+                  (For this demo, any non-empty username/password will simulate a login.)
+              </p>
+          </form>
+      </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
